@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>biodock-sync: your imager, straight into Biodock</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="An open-source folder sync and Python client for the Biodock public API: new images go up, one analysis runs, results come back.">
+<meta property="og:title" content="biodock-sync: your imager, straight into Biodock">
+<meta property="og:image" content="og.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0d1a;--mute:#454a5e;--soft:#6b7084;--line:#e5e7ef;--bg2:#f7f7fb;--acc:#5b45e6;--acc2:#8c7fdc;--deep:#3c3185;--term:#0f1020}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.w{max-width:1200px;margin:0 auto;padding:0 32px}
+nav{height:68px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+nav .brand{display:flex;align-items:center;gap:9px;font:650 19px "Inter Tight",sans-serif;letter-spacing:-.3px;text-decoration:none}
+nav .sep{color:var(--line);font-size:22px}
+nav .tool{font:500 15px "JetBrains Mono",monospace;color:var(--mute)}
+nav .sp{flex:1}
+.b{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font:600 14px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:#fff}
+.b.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;padding:72px 0 80px}
+h1{font:650 clamp(40px,4.6vw,64px)/1.04 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0 0 22px}
+.lead{font-size:19px;line-height:1.6;color:var(--mute);margin:0 0 28px;max-width:34em}
+.install{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.install code{font:500 14px "JetBrains Mono",monospace;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.term{background:var(--term);border-radius:20px;box-shadow:0 30px 60px -28px rgba(60,49,133,.55),0 0 0 1px rgba(140,127,220,.25);overflow:hidden}
+.term .bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid #22243a}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#2c2f48}
+.term .bar span{margin-left:10px;font:500 12px "JetBrains Mono",monospace;color:#7c80a3}
+.term pre{margin:0;padding:18px 20px 22px;min-height:420px;font:12.5px/1.75 "JetBrains Mono",monospace;color:#c9cbe0;white-space:pre-wrap;word-break:break-word}
+.term .cmd{color:#fff}.term .cmd::before{content:"$ ";color:var(--acc2)}
+.term .t{color:#5d6188}.term .ok{color:#9f93ff}.term .warn{color:#ffb86b}.term .done{color:#7ee0b2}
+.term .cur{display:inline-block;width:8px;height:15px;background:var(--acc2);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.replay{background:none;border:0;color:#7c80a3;font:500 12px "JetBrains Mono",monospace;cursor:pointer;margin-left:auto}
+section{padding:84px 0;border-top:1px solid var(--line)}
+h2{font:650 clamp(30px,3vw,42px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.sub{font-size:17px;line-height:1.6;color:var(--mute);margin:0 0 40px;max-width:44em}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.rules div{padding:22px 0;border-top:1px solid var(--line)}
+.rules b{display:block;font:600 17px "Inter Tight",sans-serif;margin-bottom:6px}
+.rules p{margin:0;color:var(--mute);line-height:1.6;font-size:15.5px}
+.rules small{display:block;margin-top:8px;color:var(--soft);font-size:13px}
+.rules small a{color:var(--acc)}
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.code{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px 24px;font:13px/1.75 "JetBrains Mono",monospace;overflow:auto;margin:0;color:#2a2d45}
+.code .c{color:#8a8ea6}.code .k{color:var(--deep);font-weight:500}.code .s{color:#0e7a55}
+.tests{font:13px/1.7 "JetBrains Mono",monospace;color:var(--mute);margin:18px 0 0;padding-left:0;list-style:none}
+.tests li::before{content:"✓ ";color:#0e9a6a}
+.me{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:34px 36px}
+.me p{margin:0;font-size:17px;line-height:1.65;color:var(--mute);max-width:46em}.me p b{color:var(--ink)}
+footer{padding:28px 0 48px;color:var(--soft);font-size:13px;line-height:1.6}
+@media(max-width:960px){.hero,.split{grid-template-columns:minmax(0,1fr);gap:40px}.rules{grid-template-columns:minmax(0,1fr)}.me{grid-template-columns:minmax(0,1fr)}.code{font-size:11.5px;padding:18px}.term pre{min-height:0;font-size:10.5px;padding:14px}nav .tool,nav .sep{display:none}}
+.install code{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.term .cur{animation:none}}
+</style></head><body>
+<div class="w">
+<nav>
+ <a class="brand" href="https://www.biodock.ai"><svg width="24" height="24" viewBox="0 0 2631 2788" fill="none" aria-hidden="true"><path d="M2631 208.806L835.273 0V1753.97L2631 2056.73V208.806Z" fill="#8C7FDC"/><path d="M2213.36 584.688L417.633 375.883V2129.85L2213.36 2432.62V584.688Z" fill="#6C58F0"/><path d="M1795.73 939.72L0 730.914V2484.88L1795.73 2787.65V939.72Z" fill="#3C3185"/></svg>Biodock</a>
+ <span class="sep">/</span><span class="tool">biodock-sync</span><span class="sp"></span>
+ <a class="b" href="https://docs.biodock.ai/public-api/overview">API docs</a><a class="b p" href="https://github.com/dhruvpaleja/biodock-sync">View on GitHub</a>
+</nav>
+
+<div class="hero">
+ <div>
+  <h1>Your imager, straight into Biodock.</h1>
+  <p class="lead">Point it at the folder your microscope writes to. New images go up, one analysis runs on the batch, and the measurements land back next to your data. Run it once, or leave it watching three times a day.</p>
+  <div class="install"><code>pip install git+https://github.com/dhruvpaleja/biodock-sync</code></div>
+ </div>
+ <div class="term" aria-label="A recorded run of biodock-sync">
+  <div class="bar"><i></i><i></i><i></i><span>~/lab/imager</span><button class="replay" id="replay">Replay</button></div>
+  <pre id="out"></pre>
+ </div>
+</div>
+
+<section>
+ <h2>It follows your API's rules, so runs don't fail halfway</h2>
+ <p class="sub">Your docs already say what a script has to get right. Each of these is handled in the code and covered by a test against a local stand-in for the API.</p>
+ <div class="rules">
+  <div><b>Names checked before upload</b><p>Lower-case extension, only letters, numbers, spaces, _ - and ., accepted formats, 5 GB per file. A bad name is skipped with the exact rename to use, and costs no request.</p><small>From <a href="https://docs.biodock.ai/public-api/limitations">Limitations</a> and <a href="https://docs.biodock.ai/public-api/resources/files">Files</a></small></div>
+  <div><b>Stays under 100 requests a minute</b><p>A client-side budget spaces requests so bulk uploads don't hit the limit, and a 429 from a shared university gateway is waited out and retried with the file rewound.</p><small>From <a href="https://docs.biodock.ai/public-api/limitations">Limitations</a></small></div>
+  <div><b>Never uploads the same image twice</b><p>Files are tracked by content hash, so renamed copies and re-runs are skipped. State is saved after every upload, so a crash mid-batch resumes where it stopped.</p></div>
+  <div><b>Resumes a submitted job</b><p>If the machine restarts while a job runs, the next run waits on that job instead of submitting and paying for it again.</p><small>From <a href="https://docs.biodock.ai/public-api/resources/analysis-jobs">Analysis jobs</a></small></div>
+  <div><b>Fresh download links</b><p>Result links expire after 24 hours, so the CSVs and masks are fetched as soon as the job finishes, into one folder per job.</p></div>
+  <div><b>Workspaces and every page of results</b><p>Send <code>--workspace</code> or set <code>BIODOCK_WORKSPACE</code>. Lists walk every page with <code>startingAfter</code>, so the 230th pipeline isn't missed.</p><small>From <a href="https://docs.biodock.ai/public-api/authentication">Authentication</a> and <a href="https://docs.biodock.ai/public-api/resources">Resources</a></small></div>
+ </div>
+</section>
+
+<section>
+ <div class="split">
+  <div><h2>Or call it from Python</h2><p class="sub" style="margin-bottom:0">The same client the CLI uses, for a dashboard button, a QC alarm or a notebook. Errors come back with the API's own message.</p>
+   <ul class="tests" id="tests"></ul></div>
+<pre class="code"><span class="k">from</span> biodock_sync <span class="k">import</span> Client
+
+bd = Client(os.environ[<span class="s">"BIODOCK_API_KEY"</span>], workspace=<span class="s">"my-lab"</span>)
+
+pipeline = bd.pipelines()[<span class="s">0</span>][<span class="s">"id"</span>]          <span class="c"># newest active model</span>
+ids = [bd.upload(p, <span class="s">"exp_1/day_2"</span>)[<span class="s">"id"</span>] <span class="k">for</span> p <span class="k">in</span> new_images]
+job = bd.submit_job(pipeline, ids, name=<span class="s">"plate 1, 06:00"</span>)
+
+done = bd.wait_job(job[<span class="s">"id"</span>])                 <span class="c"># polls every minute</span>
+bd.download(done[<span class="s">"objectsDataCSVUrl"</span>], <span class="s">"plate1/objects.csv"</span>)
+bd.download(bd.masks(job[<span class="s">"id"</span>]), <span class="s">"plate1/masks.zip"</span>)</pre>
+ </div>
+</section>
+
+<section style="border-bottom:0">
+ <div class="me"><p><b>I'm Dhruv, a fullstack engineer.</b> Five years across TypeScript, React, Node and Python; I built Soul Yatri's backend (NestJS, 157 Prisma models, WhatsApp automation and an MCP server) with coding agents. I'd like to build the next piece with your team, remote, starting now.</p><a class="b p" href="https://dhruvpaleja.vercel.app">See my work</a></div>
+</section>
+<footer>Unofficial and unsolicited: built by <a href="https://dhruvpaleja.vercel.app">Dhruv Paleja</a> from the public docs, not affiliated with Biodock. The recording above is a real run against the repo's local stand-in for the API (tests/mock_biodock.py), not your servers. MIT licensed.</footer>
+</div>
+<script>
+const LOG = ["$ biodock-sync pipelines", "pl0000  Nuclei segmentation  v1  Nuclei v1", "pl0001  Nuclei segmentation  v2  Nuclei v2", "pl0002  Nuclei segmentation  v3  Nuclei v3", "", "$ biodock-sync run ./imager --pipeline pl0000 --folder exp_1/day_2 --masks", "01:18:51  skip   B01 copy#2.TIF: the extension must be lower case ('.TIF'). Rename to 'B01 copy_2.tif'.", "01:18:51  upload 1/3  plate1/A01.tif  ->  000000000000000000000001", "01:18:51  upload 2/3  plate1/A02.tif  ->  000000000000000000000002", "01:18:51  upload 3/3  plate1/A03.tif  ->  000000000000000000000003", "01:18:51  job    000000000000000000000004 submitted: biodock-sync 2026-12-06 01:18 (3 files)", "01:18:51  job    000000000000000000000004 pending 0%", "01:18:51  job    000000000000000000000004 batch_processing 40%", "01:18:51  job    000000000000000000000004 finalizing 90%", "01:18:51  job    000000000000000000000004 succeeded 100%", "01:18:51  saved  biodock-results/000000000000000000000004/objects.csv", "01:18:51  saved  biodock-results/000000000000000000000004/aggregate.csv", "01:18:51  saved  biodock-results/000000000000000000000004/masks.zip", "", "$ biodock-sync run ./imager --pipeline pl0000      # an hour later, nothing new", "01:18:51  skip   B01 copy#2.TIF: the extension must be lower case ('.TIF'). Rename to 'B01 copy_2.tif'.", "01:18:51  nothing new (3 sent before, 1 skipped)"];
+const TESTS = ["Names checked against the documented rules", "Bad key returns a clear 401", "Pagination walks all 230 pipelines", "A 429 is waited out and retried", "101 calls in a minute: one pause, no 429", "Bad name rejected before any request", "Upload, submit, wait and masks end to end", "API error messages are passed through", "Only new files upload; results saved per job", "A pending job is resumed, not resubmitted", "Folder paths validated (empty, slashes)"];
+document.getElementById('tests').innerHTML = TESTS.map(t => `<li>${t}</li>`).join('');
+const out = document.getElementById('out'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function cls(l) { if (l.startsWith('$ ')) return ['cmd', l.slice(2)];
+  if (/ skip /.test(l)) return ['warn', l]; if (/ saved | succeeded /.test(l)) return ['done', l]; if (/ upload | job /.test(l)) return ['ok', l]; return ['', l]; }
+function line(l) { const [c, t] = cls(l); const m = t.match(/^(\d\d:\d\d:\d\d)(\s+)(.*)$/);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return m ? `<span class="t">${m[1]}</span>${m[2]}<span class="${c}">${esc(m[3])}</span>` : `<span class="${c}">${esc(t)}</span>`; }
+let timer;
+function play() { clearTimeout(timer); out.innerHTML = ''; let i = 0;
+  const step = () => { if (i >= LOG.length) { out.innerHTML += '<span class="cmd"></span><span class="cur"></span>'; return; }
+    const l = LOG[i++]; out.innerHTML += line(l) + '\n';
+    timer = setTimeout(step, reduce ? 0 : (l.startsWith('$ ') ? 900 : l === '' ? 300 : 230)); };
+  step(); }
+document.getElementById('replay').onclick = play; play();
+</script>
+</body></html>

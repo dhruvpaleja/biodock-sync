@@ -1,0 +1,6 @@
+demo/imager/
+demo/biodock-results/
+__pycache__/
+*.pyc
+logo_src.png
+.biodock-sync.json

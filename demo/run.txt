@@ -1,0 +1,22 @@
+$ biodock-sync pipelines
+pl0000  Nuclei segmentation  v1  Nuclei v1
+pl0001  Nuclei segmentation  v2  Nuclei v2
+pl0002  Nuclei segmentation  v3  Nuclei v3
+
+$ biodock-sync run ./imager --pipeline pl0000 --folder exp_1/day_2 --masks
+01:18:51  skip   B01 copy#2.TIF: the extension must be lower case ('.TIF'). Rename to 'B01 copy_2.tif'.
+01:18:51  upload 1/3  plate1\A01.tif  ->  000000000000000000000001
+01:18:51  upload 2/3  plate1\A02.tif  ->  000000000000000000000002
+01:18:51  upload 3/3  plate1\A03.tif  ->  000000000000000000000003
+01:18:51  job    000000000000000000000004 submitted: biodock-sync 2026-12-06 01:18 (3 files)
+01:18:51  job    000000000000000000000004 pending 0%
+01:18:51  job    000000000000000000000004 batch_processing 40%
+01:18:51  job    000000000000000000000004 finalizing 90%
+01:18:51  job    000000000000000000000004 succeeded 100%
+01:18:51  saved  demo/biodock-results\000000000000000000000004\objects.csv
+01:18:51  saved  demo/biodock-results\000000000000000000000004\aggregate.csv
+01:18:51  saved  demo/biodock-results\000000000000000000000004\masks.zip
+
+$ biodock-sync run ./imager --pipeline pl0000      # an hour later, nothing new
+01:18:51  skip   B01 copy#2.TIF: the extension must be lower case ('.TIF'). Rename to 'B01 copy_2.tif'.
+01:18:51  nothing new (3 sent before, 1 skipped)

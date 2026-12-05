@@ -1,0 +1,17 @@
+[project]
+name = "biodock-sync"
+version = "0.1.0"
+description = "Send new images from an imager folder to Biodock and bring the results back. Unofficial."
+requires-python = ">=3.9"
+dependencies = ["requests>=2.28"]
+license = {text = "MIT"}
+
+[project.scripts]
+biodock-sync = "biodock_sync.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["biodock_sync"]
