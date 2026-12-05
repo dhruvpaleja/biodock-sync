@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0c0d1a;
+  --color-body: #454a5e;
+  --color-mute: #7a7f96;
+  --color-line: #e5e7ef;
+  --color-mist: #f6f6fb;
+  --color-lilac: #8c7fdc;
+  --color-brand: #5b45e6;
+  --color-brand2: #6c58f0;
+  --color-deep: #3c3185;
+  --color-term: #0f1020;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+html { background: #fff; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3 { text-wrap: balance; font-family: var(--font-display); }
+p { text-wrap: pretty; }
+::selection { background: var(--color-brand); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; border-radius: 6px; }
+
+/* the lab dot-grid their site uses behind the hero */
+.dots { background-image: radial-gradient(rgba(91,69,230,.16) 1px, transparent 1.2px); background-size: 22px 22px; mask-image: radial-gradient(70% 70% at 50% 30%, #000 30%, transparent 75%); }
+
+@keyframes ticker { to { transform: translateX(-50%); } }
+@keyframes caret { 50% { opacity: 0; } }
+@keyframes scan { 0% { clip-path: inset(0 100% 0 0); } 45%, 100% { clip-path: inset(0 0 0 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
