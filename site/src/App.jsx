@@ -71,7 +71,7 @@ function Nav() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-[background,box-shadow] duration-300 ${scrolled ? "bg-white/80 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl" : ""}`}>
+    <header className={`fixed inset-x-0 top-7 z-50 transition-[background,box-shadow] duration-300 ${scrolled ? "bg-white/80 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl" : ""}`}>
       <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-5 sm:px-8">
         <a href="#top" className="flex items-center gap-2 font-display text-[19px] font-semibold tracking-[-0.03em]"><Logo className="h-[22px] w-[21px]" />Biodock</a>
         <span className="hidden h-5 w-px rotate-[18deg] bg-line sm:block" />
@@ -506,10 +506,19 @@ function Me() {
   );
 }
 
+function ConceptStrip() {
+  return (
+    <div className="fixed inset-x-0 top-0 z-[60] flex h-7 items-center justify-center gap-1.5 border-b border-white/10 bg-[#0b0b0c] px-3 text-center text-[12px] leading-none text-white/80" style={{ fontFamily: "system-ui, sans-serif" }}>
+      <span>Concept by <a href="https://dhruvpaleja.vercel.app" className="text-white underline underline-offset-2">Dhruv Paleja</a> &middot; not Biodock&rsquo;s official site</span>
+    </div>
+  );
+}
+
 export default function App() {
   useSmoothScroll();
   return (
     <>
+      <ConceptStrip />
       <Nav />
       <main>
         <Hero />
